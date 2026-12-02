@@ -1,0 +1,13 @@
+# Ultralytics YOLO dataset configuration for Vision AI Emergency Green-Wave Engine
+path: data/processed
+train: images/train
+val: images/val
+test: images/test
+
+nc: 5
+names:
+  0: car
+  1: bus
+  2: truck
+  3: ambulance
+  4: fire_truck

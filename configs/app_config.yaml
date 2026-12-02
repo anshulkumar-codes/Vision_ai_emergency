@@ -1,0 +1,42 @@
+project:
+  name: "Vision AI Emergency Vehicle Green-Wave Priority & Traffic Engine"
+  intersection_id: "8th_and_Main"
+  default_roi_id: "8th_and_Main_ZoneA"
+
+vision:
+  model_variant: "yolov8n"
+  pytorch_weights: "models/best.pt"
+  onnx_fp32_model: "models/best.onnx"
+  onnx_model: "models/best_int8.onnx"
+  input_size: 640
+  confidence_threshold: 0.35
+  iou_threshold: 0.45
+  target_latency_ms: 20.0
+  classes:
+    - "car"
+    - "bus"
+    - "truck"
+    - "ambulance"
+    - "fire_truck"
+  emergency_classes:
+    - "ambulance"
+    - "fire_truck"
+
+signal_controller:
+  base_green_sec: 30
+  yellow_sec: 3
+  all_red_sec: 2
+  density_extension_threshold: 0.50
+  density_extension_sec: 15
+  emergency_hold_min_sec: 10
+  emergency_clear_grace_sec: 3
+  emergency_cooldown_sec: 5
+
+backend:
+  host: "127.0.0.1"
+  port: 8000
+
+ollama:
+  base_url: "http://localhost:11434"
+  model: "qwen2.5:3b"
+  timeout_sec: 15.0
